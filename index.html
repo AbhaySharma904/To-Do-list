@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple, responsive task manager that saves your tasks in your browser.">
+  <title>Taskflow — Your daily planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Taskflow home"><span class="brand-icon">✓</span> taskflow<span class="brand-dot">.</span></a>
+      <div class="topbar-right"><span class="date-label" id="todayLabel"></span><span class="avatar">A</span></div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-label">WORKSPACE</div>
+        <a class="side-link active" href="#tasks"><span>▤</span> My tasks <span class="side-count" id="sidebarCount">0</span></a>
+        <div class="sidebar-note">
+          <div class="note-icon">✦</div>
+          <h3>Small steps,<br>big progress.</h3>
+          <p>Keep your focus on what matters today.</p>
+        </div>
+        <div class="storage-status"><span class="status-dot"></span><span>Saved on this device</span></div>
+      </aside>
+
+      <section class="task-area" id="tasks">
+        <div class="welcome-row">
+          <div><p class="eyebrow">YOUR PERSONAL WORKSPACE</p><h1>Good things take <span>focus.</span></h1><p class="subtitle">Plan your day, one task at a time.</p></div>
+          <div class="date-card"><span class="date-card-day" id="dateDay"></span><span class="date-card-month" id="dateMonth"></span></div>
+        </div>
+
+        <section class="progress-card" aria-label="Task progress">
+          <div class="progress-top"><div><span class="progress-title">Today's progress</span><p id="progressMessage">Let's get started!</p></div><strong id="progressPercent">0%</strong></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-bottom"><span id="completedSummary">0 completed</span><span id="remainingSummary">0 remaining</span></div>
+        </section>
+
+        <section class="list-section">
+          <div class="list-heading"><div><p class="eyebrow">YOUR TO-DO LIST</p><h2>My tasks <span id="taskTotal">(0)</span></h2></div><button class="clear-button" id="clearCompleted" type="button">Clear completed</button></div>
+
+          <form class="add-form" id="taskForm">
+            <label class="sr-only" for="taskInput">Add a new task</label>
+            <span class="plus-icon">＋</span>
+            <input id="taskInput" type="text" placeholder="What do you need to get done?" maxlength="120" autocomplete="off">
+            <button type="submit">Add task <span>↗</span></button>
+          </form>
+
+          <div class="filter-row" role="group" aria-label="Filter tasks">
+            <div class="filters">
+              <button class="filter-button active" type="button" data-filter="all">All <span id="allCount">0</span></button>
+              <button class="filter-button" type="button" data-filter="active">Active <span id="activeCount">0</span></button>
+              <button class="filter-button" type="button" data-filter="done">Completed <span id="doneCount">0</span></button>
+            </div>
+            <span class="sort-label">Your list</span>
+          </div>
+
+          <ul class="task-list" id="taskList" aria-live="polite"></ul>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">✓</div>
+            <h3 id="emptyTitle">Your list is clear</h3>
+            <p id="emptyMessage">Add a task above and make today count.</p>
+          </div>
+          <p class="keyboard-hint"><kbd>Enter</kbd> to add a task <span>•</span> Your tasks save automatically</p>
+        </section>
+      </section>
+    </main>
+    <footer class="footer"><span>Made for a more focused day.</span><span>Taskflow <b>©</b> <span id="year"></span></span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
